@@ -1,0 +1,468 @@
+/* 笔记本风格样式 */
+
+:root {
+    --paper-bg: #FAFAF8;
+    --paper-line: #E8E8E8;
+    --pencil-dark: #333333;
+    --pencil-light: #666666;
+    --dot-color: #CCCCCC;
+    --accent-blue: #2563EB;
+    --highlight-yellow: #FEF3C7;
+    --border-radius: 4px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--paper-bg);
+    color: var(--pencil-dark);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* 波点背景 */
+.dotted-border {
+    position: relative;
+}
+
+.dotted-border::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+    background-size: 12px 12px;
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* 主容器 */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* 标题栏 */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border: 2px solid var(--pencil-dark);
+    border-radius: var(--border-radius);
+    background: repeating-linear-gradient(
+        0deg,
+        var(--paper-bg),
+        var(--paper-bg) 3px,
+        var(--paper-line) 3px,
+        var(--paper-line) 4px
+    );
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-controls {
+    display: flex;
+    gap: 10px;
+}
+
+/* 选择器样式 */
+select {
+    padding: 8px 12px;
+    border: 1.5px solid var(--pencil-dark);
+    border-radius: var(--border-radius);
+    background: var(--paper-bg);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+/* 按钮样式 */
+.btn {
+    padding: 10px 20px;
+    border: 1.5px solid var(--pencil-dark);
+    border-radius: var(--border-radius);
+    background: var(--paper-bg);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    background: var(--pencil-dark);
+    color: var(--paper-bg);
+}
+
+.btn-primary {
+    background: var(--accent-blue);
+    color: white;
+    border-color: var(--accent-blue);
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+}
+
+/* 主布局 */
+.main-layout {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 20px;
+}
+
+/* 面板样式 */
+.panel {
+    border: 2px solid var(--pencil-dark);
+    border-radius: var(--border-radius);
+    background: var(--paper-bg);
+    overflow: hidden;
+}
+
+.panel-header {
+    padding: 12px 15px;
+    border-bottom: 1.5px dashed var(--pencil-light);
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.panel-body {
+    padding: 15px;
+}
+
+/* 视频预览区 */
+.video-container {
+    background: #000;
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.video-placeholder {
+    color: #666;
+    text-align: center;
+}
+
+.video-placeholder .icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+/* 时间轴控制 */
+.timeline-controls {
+    padding: 15px;
+    border-top: 1.5px dashed var(--pencil-light);
+}
+
+.timeline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.timeline input[type="range"] {
+    flex: 1;
+    height: 6px;
+    -webkit-appearance: none;
+    background: var(--paper-line);
+    border-radius: 3px;
+    border: 1px solid var(--pencil-light);
+}
+
+.timeline input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    background: var(--accent-blue);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.time-display {
+    font-family: monospace;
+    font-size: 0.85rem;
+}
+
+/* 剪辑控制 */
+.clip-controls {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.clip-input {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.clip-input label {
+    font-size: 0.8rem;
+    color: var(--pencil-light);
+}
+
+.clip-input input {
+    width: 90px;
+    padding: 6px 8px;
+    border: 1.5px solid var(--pencil-dark);
+    border-radius: var(--border-radius);
+    font-family: monospace;
+    font-size: 0.85rem;
+}
+
+/* 字幕列表 */
+.subtitle-list {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.subtitle-item {
+    padding: 10px 12px;
+    border-bottom: 1px dashed var(--paper-line);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.subtitle-item:hover {
+    background: var(--paper-line);
+}
+
+.subtitle-item.active {
+    background: var(--highlight-yellow);
+}
+
+.subtitle-time {
+    font-size: 0.75rem;
+    color: var(--pencil-light);
+    font-family: monospace;
+    margin-bottom: 4px;
+}
+
+.subtitle-text {
+    font-size: 0.9rem;
+    margin-bottom: 2px;
+}
+
+.subtitle-translated {
+    font-size: 0.9rem;
+    color: var(--accent-blue);
+}
+
+/* 进度条 */
+.progress-bar {
+    height: 8px;
+    background: var(--paper-line);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 10px 0;
+    border: 1px solid var(--pencil-light);
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: var(--accent-blue);
+    transition: width 0.3s;
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    color: var(--pencil-light);
+    text-align: center;
+}
+
+/* 章节列表 */
+.chapter-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.chapter-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px;
+    border-bottom: 1px dashed var(--paper-line);
+}
+
+.chapter-item input[type="checkbox"] {
+    margin-top: 3px;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.chapter-info {
+    flex: 1;
+}
+
+.chapter-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+
+.chapter-time {
+    font-size: 0.75rem;
+    color: var(--pencil-light);
+    font-family: monospace;
+}
+
+/* 输入区域 */
+.input-area {
+    margin-top: 20px;
+    padding: 15px;
+    border: 2px solid var(--pencil-dark);
+    border-radius: var(--border-radius);
+    background: var(--paper-bg);
+}
+
+.input-row {
+    display: flex;
+    gap: 10px;
+}
+
+.input-row input[type="text"] {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1.5px solid var(--pencil-dark);
+    border-radius: var(--border-radius);
+    font-size: 0.95rem;
+}
+
+.input-row input[type="text"]:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+}
+
+/* 拖拽上传区 */
+.upload-zone {
+    border: 2px dashed var(--pencil-light);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    text-align: center;
+    margin-top: 15px;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.upload-zone:hover,
+.upload-zone.dragover {
+    border-color: var(--accent-blue);
+    background: rgba(37, 99, 235, 0.05);
+}
+
+.upload-zone .icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.upload-zone p {
+    margin: 0;
+    color: var(--pencil-light);
+}
+
+/* 导出选项 */
+.export-options {
+    padding: 15px;
+    border-top: 1.5px dashed var(--pencil-light);
+}
+
+.export-options h4 {
+    margin: 0 0 10px 0;
+    font-size: 0.9rem;
+}
+
+.option-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.option-row input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+}
+
+.option-row label {
+    font-size: 0.85rem;
+}
+
+/* 模态框 */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--paper-bg);
+    border: 2px solid var(--pencil-dark);
+    border-radius: var(--border-radius);
+    padding: 25px;
+    max-width: 400px;
+    width: 90%;
+}
+
+.modal-content h3 {
+    margin: 0 0 15px 0;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 10px;
+    border: 1.5px solid var(--pencil-dark);
+    border-radius: var(--border-radius);
+    margin-bottom: 15px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* 响应式 */
+@media (max-width: 900px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+}

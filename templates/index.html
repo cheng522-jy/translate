@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频字幕翻译工具</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="dotted-border">
+    <div class="container">
+        <!-- 标题栏 -->
+        <header class="header">
+            <h1>📓 视频字幕翻译工具</h1>
+            <div class="header-controls">
+                <select id="translateMode">
+                    <option value="free">免费翻译</option>
+                    <option value="ai">AI 翻译 (Claude)</option>
+                </select>
+                <button class="btn" onclick="showSettings()">⚙️ 设置</button>
+            </div>
+        </header>
+
+        <!-- 主布局 -->
+        <div class="main-layout">
+            <!-- 左侧：视频区 -->
+            <div class="left-column">
+                <div class="panel">
+                    <div class="panel-header">
+                        <span>🎬 视频预览</span>
+                        <span id="videoDuration">00:00 / 00:00</span>
+                    </div>
+                    <div class="video-container">
+                        <video id="videoPlayer" controls>
+                            <source src="" type="video/mp4">
+                        </video>
+                        <div class="video-placeholder" id="videoPlaceholder">
+                            <div class="icon">🎥</div>
+                            <p>输入 URL 或上传视频</p>
+                        </div>
+                    </div>
+                    <div class="timeline-controls">
+                        <div class="timeline">
+                            <button class="btn" onclick="togglePlay()">▶</button>
+                            <input type="range" id="timeline" min="0" max="100" value="0">
+                            <span class="time-display" id="currentTime">00:00:00</span>
+                        </div>
+                        <div class="clip-controls">
+                            <div class="clip-input">
+                                <label>起点:</label>
+                                <input type="text" id="clipStart" value="00:00:00" placeholder="00:00:00">
+                                <button class="btn" onclick="setClipStart()">设置</button>
+                            </div>
+                            <div class="clip-input">
+                                <label>终点:</label>
+                                <input type="text" id="clipEnd" value="00:00:00" placeholder="00:00:00">
+                                <button class="btn" onclick="setClipEnd()">设置</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 章节面板 -->
+                <div class="panel" style="margin-top: 15px;">
+                    <div class="panel-header">
+                        <span>📑 章节</span>
+                        <button class="btn" onclick="analyzeChapters()">AI 生成章节</button>
+                    </div>
+                    <div class="chapter-list" id="chapterList">
+                        <p style="padding: 15px; color: #666; text-align: center;">
+                            加载视频后可生成章节
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：字幕区 -->
+            <div class="right-column">
+                <div class="panel">
+                    <div class="panel-header">
+                        <span>📝 字幕列表</span>
+                        <button class="btn" onclick="startTranslate()">翻译</button>
+                    </div>
+                    <div class="subtitle-list" id="subtitleList">
+                        <p style="padding: 15px; color: #666; text-align: center;">
+                            等待加载字幕...
+                        </p>
+                    </div>
+                    <div class="progress-bar" id="progressBar" style="display: none;">
+                        <div class="progress-bar-fill" id="progressFill" style="width: 0%"></div>
+                    </div>
+                    <p class="progress-text" id="progressText"></p>
+                </div>
+
+                <!-- 导出选项 -->
+                <div class="panel" style="margin-top: 15px;">
+                    <div class="panel-header">
+                        <span>📤 导出选项</span>
+                    </div>
+                    <div class="export-options">
+                        <div class="option-row">
+                            <input type="checkbox" id="optBurnSub" checked>
+                            <label for="optBurnSub">烧录中文字幕</label>
+                        </div>
+                        <div class="option-row">
+                            <input type="checkbox" id="optBilingual">
+                            <label for="optBilingual">双语字幕</label>
+                        </div>
+                        <div class="option-row">
+                            <input type="checkbox" id="optDubbing">
+                            <label for="optDubbing">添加配音</label>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="exportClip()">
+                            导出选中片段
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 输入区域 -->
+        <div class="input-area">
+            <div class="input-row">
+                <input type="text" id="urlInput" placeholder="输入 YouTube URL...">
+                <button class="btn btn-primary" onclick="processUrl()">开始处理</button>
+            </div>
+            <div class="upload-zone" id="uploadZone">
+                <div class="icon">📁</div>
+                <p>或拖拽视频文件到这里上传</p>
+                <input type="file" id="fileInput" accept="video/*" style="display: none;">
+            </div>
+        </div>
+    </div>
+
+    <!-- 设置模态框 -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <h3>⚙️ 设置</h3>
+            <label style="font-size: 0.85rem; color: #666;">Claude API Key:</label>
+            <input type="password" id="apiKeyInput" placeholder="sk-ant-...">
+            <div class="modal-actions">
+                <button class="btn" onclick="closeSettings()">取消</button>
+                <button class="btn btn-primary" onclick="saveSettings()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
